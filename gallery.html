@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CSK Fan Page — Gallery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner container">
+      <div class="brand">
+        <img src="images/csk-flag.png" alt="CSK Logo" class="logo"/>
+        <div>
+          <h1>Gallery</h1>
+          <p class="sub">Fan Moments & Team Highlights</p>
+        </div>
+      </div>
+
+      <nav class="nav" id="mainNavGallery">
+        <a href="index.html">Home</a>
+        <a href="players.html">Players</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="gallery.html" class="active">Gallery</a>
+      </nav>
+      <button id="hambtn4" class="hambtn" aria-label="menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="gallery-grid" id="galleryGrid">
+      <img src="images/fan-art.jpg" alt="Fan art" class="gimg"/>
+      <img src="images/dhoni.jpg" alt="MS Dhoni" class="gimg"/>
+      <img src="images/gaikwad.jpg" alt="Ruturaj Gaikwad" class="gimg"/>
+      <img src="images/jadeja.jpg" alt="Ravindra Jadeja" class="gimg"/>
+      <img src="images/chepauk.jpg" alt="Chepauk Stadium" class="gimg"/>
+      <img src="images/deepak-chahar.jpg" alt="Deepak Chahar" class="gimg"/>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lbClose" class="lb-close">✕</button>
+    <img id="lbImage" src="" alt="Gallery Image"/>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© CSK Fan Page • Whistle Podu!</div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const hambtn4 = document.getElementById('hambtn4');
+    if(hambtn4){
+      hambtn4.addEventListener('click', ()=>{
+        const nav = document.getElementById('mainNavGallery');
+        nav.style.display = nav.style.display === 'flex' ? '' : 'flex';
+      });
+    }
+
+
+    
+
+    // Lightbox
+    const galleryImages = document.querySelectorAll('.gimg');
+    const lightbox = document.getElementById('lightbox');
+    const lbImage = document.getElementById('lbImage');
+    const lbClose = document.getElementById('lbClose');
+
+    galleryImages.forEach(img => {
+      img.addEventListener('click', () => {
+        lbImage.src = img.src;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    lbClose.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+      lbImage.src = '';
+    });
+
+    lightbox.addEventListener('click', e => {
+      if(e.target === lightbox){
+        lightbox.style.display = 'none';
+        lbImage.src = '';
+      }
+    });
+  </script>
+</body>
+</html>
